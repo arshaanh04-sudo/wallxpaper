@@ -5,7 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WALLXPAPER - Free Wallpapers</title>
-<meta name="description" content="Discover and download free wallpapers for gaming, cars, nature and space at WALLXPAPER.">
+<meta name="description" content="Discover and download free wallpapers for gaming, anime, cars, nature, space and more at WALLXPAPER.">
+
 <style>
 * { box-sizing: border-box; }
 
@@ -46,7 +47,7 @@ h2 { margin: 20px; }
   display: flex;
   gap: 10px;
   overflow-x: auto;
-  padding: 0 15px;
+  padding: 0 15px 10px;
 }
 
 .categories button {
@@ -71,14 +72,11 @@ h2 { margin: 20px; }
 }
 
 .wall {
-  position: relative;
   min-width: 0;
 }
 
 .wall a {
   display: block;
-  color: white;
-  text-decoration: none;
 }
 
 .wall img {
@@ -127,9 +125,15 @@ footer {
 <div class="categories">
   <button onclick="filterWalls('all')">All</button>
   <button onclick="filterWalls('Gaming')">Gaming</button>
-  <button onclick="filterWalls('Nature')">Nature</button>
-  <button onclick="filterWalls('Cars')">Cars</button>
+  <button onclick="filterWalls('Anime')">Anime</button>
+  <button onclick="filterWalls('Supercars')">Supercars</button>
   <button onclick="filterWalls('Space')">Space</button>
+  <button onclick="filterWalls('Nature')">Nature</button>
+  <button onclick="filterWalls('Cities')">Cities</button>
+  <button onclick="filterWalls('Landscapes')">Landscapes</button>
+  <button onclick="filterWalls('Abstract')">Abstract</button>
+  <button onclick="filterWalls('Fantasy')">Fantasy</button>
+  <button onclick="filterWalls('Animals')">Animals</button>
 </div>
 
 <h2>Discover wallpapers ✨</h2>
@@ -155,12 +159,12 @@ const wallpapers = [
   },
   {
     name: "Supercar",
-    category: "Cars",
+    category: "Supercars",
     url: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600"
   },
   {
     name: "Night Car",
-    category: "Cars",
+    category: "Supercars",
     url: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600"
   },
   {
@@ -180,8 +184,7 @@ const wallpapers = [
   }
 ];
 
-// ADD 100 ONLINE WALLPAPERS
-
+// 100 ADDITIONAL ONLINE WALLPAPERS
 
 const extraCategories = [
   "Gaming",
@@ -208,25 +211,12 @@ extraCategories.forEach(category => {
   }
 });
 
-
-let count = 1;
-
-extraCategories.forEach(category => {
-  for (let i = 1; i <= 25; i++) {
-    wallpapers.push({
-      name: `${category.name} Wallpaper ${i}`,
-      category: category.name,
-      url: `https://loremflickr.com/600/900/${category.tag}?lock=${count++}`
-    });
-  }
-});
-
 // DISPLAY WALLPAPERS
 
 function showWalls(items) {
   document.getElementById("gallery").innerHTML = items.map(w => `
     <div class="wall">
-      <a href="${w.url}" download="${w.name}.jpg" target="_blank" rel="noopener">
+      <a href="${w.url}" target="_blank" rel="noopener">
         <img
           src="${w.url}"
           alt="${w.name}"
