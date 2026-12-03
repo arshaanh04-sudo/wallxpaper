@@ -1,18 +1,22 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta name="google-site-verification" content="VhFyqS2qdWp_DyFiDrcAFpg09c6Wpng2Tz3iykMChUM" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WALLXPAPER</title>
+<title>WALLXPAPER - Free Wallpapers</title>
+<meta name="description" content="Discover and download free wallpapers for gaming, cars, nature and space at WALLXPAPER.">
 <style>
 * { box-sizing: border-box; }
+
 body {
   margin: 0;
   background: #101014;
   color: white;
   font-family: Arial, sans-serif;
 }
+
 header {
   padding: 22px;
   display: flex;
@@ -20,7 +24,13 @@ header {
   align-items: center;
   background: #191921;
 }
-.logo { font-size: 25px; font-weight: bold; color: #a78bfa; }
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #a78bfa;
+}
+
 input {
   width: 90%;
   padding: 13px;
@@ -30,13 +40,16 @@ input {
   background: #22222c;
   color: white;
 }
+
 h2 { margin: 20px; }
+
 .categories {
   display: flex;
   gap: 10px;
   overflow-x: auto;
   padding: 0 15px;
 }
+
 .categories button {
   background: #292438;
   color: white;
@@ -44,36 +57,65 @@ h2 { margin: 20px; }
   border-radius: 20px;
   padding: 12px 18px;
   white-space: nowrap;
+  cursor: pointer;
 }
+
+.categories button:hover {
+  background: #7654bd;
+}
+
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
   padding: 15px;
 }
+
 .wall {
   position: relative;
+  min-width: 0;
 }
+
+.wall a {
+  display: block;
+  color: white;
+  text-decoration: none;
+}
+
 .wall img {
   width: 100%;
   height: 230px;
   object-fit: cover;
   border-radius: 13px;
-}
-.wall a {
   display: block;
-  color: white;
-  text-decoration: none;
-  margin-top: 6px;
+  cursor: pointer;
 }
+
+.wall img:hover {
+  opacity: 0.85;
+}
+
+.wall p {
+  margin: 8px 2px;
+  color: white;
+}
+
 footer {
   text-align: center;
   padding: 25px;
   color: #aaa;
 }
+
+@media (min-width: 700px) {
+  .gallery {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
   <div class="logo">WALLXPAPER.</div>
   <div>✦</div>
@@ -82,6 +124,7 @@ footer {
 <input id="search" placeholder="Search wallpapers..." oninput="searchWalls()">
 
 <h2>Explore categories</h2>
+
 <div class="categories">
   <button onclick="filterWalls('all')">All</button>
   <button onclick="filterWalls('Gaming')">Gaming</button>
@@ -91,10 +134,54 @@ footer {
 </div>
 
 <h2>Discover wallpapers ✨</h2>
+
 <div class="gallery" id="gallery"></div>
 
 <footer>WALLXPAPER © 2026</footer>
 
+<script>
+
+// ORIGINAL WALLPAPERS
+
+const wallpapers = [
+  {
+    name: "Mountain",
+    category: "Nature",
+    url: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600"
+  },
+  {
+    name: "Forest",
+    category: "Nature",
+    url: "https://images.unsplash.com/photo-1448375240586-882707db888b?w=600"
+  },
+  {
+    name: "Supercar",
+    category: "Cars",
+    url: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600"
+  },
+  {
+    name: "Night Car",
+    category: "Cars",
+    url: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600"
+  },
+  {
+    name: "Space",
+    category: "Space",
+    url: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=600"
+  },
+  {
+    name: "Gaming Setup",
+    category: "Gaming",
+    url: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600"
+  },
+  {
+    name: "Spider-Man",
+    category: "Gaming",
+    url: "./wallpaper.jpg"
+  }
+];
+
+// ADD 100 ONLINE WALLPAPERS
 
 const extraCategories = [
   {name: "Gaming", tag: "gaming"},
@@ -115,38 +202,49 @@ extraCategories.forEach(category => {
   }
 });
 
+// DISPLAY WALLPAPERS
+
 function showWalls(items) {
   document.getElementById("gallery").innerHTML = items.map(w => `
     <div class="wall">
-      <a href="${w.url}" download="${w.name}.jpg">
-        <img src="${w.url}" alt="${w.name}">
+      <a href="${w.url}" download="${w.name}.jpg" target="_blank" rel="noopener">
+        <img
+          src="${w.url}"
+          alt="${w.name}"
+          loading="lazy"
+          decoding="async"
+        >
       </a>
       <p>${w.name}</p>
     </div>
   `).join("");
 }
 
+// CATEGORY FILTER
+
 function filterWalls(category) {
-  showWalls(category === "all" ? wallpapers : wallpapers.filter(w => w.category === category));
+  showWalls(
+    category === "all"
+      ? wallpapers
+      : wallpapers.filter(w => w.category === category)
+  );
 }
+
+// SEARCH
 
 function searchWalls() {
   const q = document.getElementById("search").value.toLowerCase();
+
   showWalls(wallpapers.filter(w =>
     w.name.toLowerCase().includes(q) ||
     w.category.toLowerCase().includes(q)
   ));
 }
 
+// START WEBSITE
 
-function filterWalls(category) {
-  showWalls(category === "all" ? wallpapers : wallpapers.filter(w => w.category === category));
-}
-function searchWalls() {
-  const q = document.getElementById("search").value.toLowerCase();
-  showWalls(wallpapers.filter(w => w.name.toLowerCase().includes(q) || w.category.toLowerCase().includes(q)));
-}
 showWalls(wallpapers);
+
 </script>
 </body>
 </html>
