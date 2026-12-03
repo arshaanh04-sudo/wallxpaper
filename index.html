@@ -95,21 +95,24 @@ footer {
 
 <footer>WALLXPAPER © 2026</footer>
 
-<script>
-const wallpapers = [
-  {name:"Mountain",category:"Nature",url:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600"},
-  {name:"Forest",category:"Nature",url:"https://images.unsplash.com/photo-1448375240586-882707db888b?w=600"},
-  {name:"Supercar",category:"Cars",url:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600"},
-  {name:"Night Car",category:"Cars",url:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600"},
-  {name:"Space",category:"Space",url:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=600"},
-  {name:"Gaming Setup",category:"Gaming",url:"https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600"},
-{
-  name: "Spider-Man",
-  category: "Gaming",
-  url: "./wallpaper.jpg" 
-}
+const extraCategories = [
+  {name: "Gaming", tag: "gaming"},
+  {name: "Cars", tag: "supercar"},
+  {name: "Nature", tag: "nature"},
+  {name: "Space", tag: "space"}
 ];
 
+let count = 1;
+
+extraCategories.forEach(category => {
+  for (let i = 1; i <= 25; i++) {
+    wallpapers.push({
+      name: `${category.name} Wallpaper ${i}`,
+      category: category.name,
+      url: `https://loremflickr.com/600/900/${category.tag}?lock=${count++}`
+    });
+  }
+});
 
 function showWalls(items) {
   document.getElementById("gallery").innerHTML = items.map(w => `
