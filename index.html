@@ -182,12 +182,32 @@ const wallpapers = [
 
 // ADD 100 ONLINE WALLPAPERS
 
+
 const extraCategories = [
-  {name: "Gaming", tag: "gaming"},
-  {name: "Cars", tag: "supercar"},
-  {name: "Nature", tag: "nature"},
-  {name: "Space", tag: "space"}
+  "Gaming",
+  "Anime",
+  "Supercars",
+  "Space",
+  "Nature",
+  "Cities",
+  "Landscapes",
+  "Abstract",
+  "Fantasy",
+  "Animals"
 ];
+
+let count = 1;
+
+extraCategories.forEach(category => {
+  for (let i = 1; i <= 10; i++) {
+    wallpapers.push({
+      name: `${category} Wallpaper ${i}`,
+      category: category,
+      url: `https://picsum.photos/seed/wallxpaper${count++}/600/900`
+    });
+  }
+});
+
 
 let count = 1;
 
