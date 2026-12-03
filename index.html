@@ -95,6 +95,7 @@ footer {
 
 <footer>WALLXPAPER © 2026</footer>
 
+
 const extraCategories = [
   {name: "Gaming", tag: "gaming"},
   {name: "Cars", tag: "supercar"},
@@ -113,6 +114,31 @@ extraCategories.forEach(category => {
     });
   }
 });
+
+function showWalls(items) {
+  document.getElementById("gallery").innerHTML = items.map(w => `
+    <div class="wall">
+      <a href="${w.url}" download="${w.name}.jpg">
+        <img src="${w.url}" alt="${w.name}">
+      </a>
+      <p>${w.name}</p>
+    </div>
+  `).join("");
+}
+
+function filterWalls(category) {
+  showWalls(category === "all" ? wallpapers : wallpapers.filter(w => w.category === category));
+}
+
+function searchWalls() {
+  const q = document.getElementById("search").value.toLowerCase();
+  showWalls(wallpapers.filter(w =>
+    w.name.toLowerCase().includes(q) ||
+    w.category.toLowerCase().includes(q)
+  ));
+}
+
+showWalls(wallpapers);
 
 function showWalls(items) {
   document.getElementById("gallery").innerHTML = items.map(w => `
