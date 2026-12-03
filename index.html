@@ -110,14 +110,18 @@ const wallpapers = [
 }
 ];
 
+
 function showWalls(items) {
   document.getElementById("gallery").innerHTML = items.map(w => `
     <div class="wall">
-      <img src="${w.url}" alt="${w.name}">
-      <a href="${w.url}" download target="_blank">⬇️ ${w.name}</a>
+      <a href="${w.url}" download="${w.name}.jpg" class="wall-image">
+        <img src="${w.url}" alt="${w.name}">
+      </a>
+      <p>${w.name}</p>
     </div>
   `).join("");
 }
+
 function filterWalls(category) {
   showWalls(category === "all" ? wallpapers : wallpapers.filter(w => w.category === category));
 }
